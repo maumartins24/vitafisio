@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vita Fisio — Clínica de Fisioterapia | Presencial e Domiciliar em São Paulo</title>
+<meta name="description" content="Clínica de fisioterapia em Cidade Dutra, São Paulo. Fisioterapia pélvica, obstétrica, geriátrica, ortopédica, neurológica e acupuntura. Atendimento presencial e domiciliar. Agende pelo WhatsApp." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+
+<style>
+  /* ============================================
+     🎨 IDENTIDADE VITA FISIO (azul do logo)
+     ============================================ */
+  :root {
+    --brand:        #2b8fc7;   /* azul VITAFISIO */
+    --brand-dark:   #1a6a99;   /* azul escuro (hover/gradiente) */
+    --brand-soft:   #e3f2fb;   /* azul clarinho (fundos) */
+    --accent:       #25D366;   /* verde whatsapp (CTA agendar) */
+    --gray-logo:    #8a9099;   /* cinza do "VITA" */
+
+    --bg:           #f7fbfd;
+    --surface:      #ffffff;
+    --ink:          #1c2733;
+    --ink-soft:     #5d6b7a;
+    --line:         #e2ecf3;
+
+    --font-display: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    --font-serif:   'Lora', Georgia, serif;
+
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-display);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ============ TOPBAR ============ */
+  .topbar {
+    background: var(--brand-dark);
+    color: white;
+    font-size: 13px;
+    padding: 8px 0;
+  }
+  .topbar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .topbar a { display: inline-flex; align-items: center; gap: 6px; opacity: .9; }
+  .topbar a:hover { opacity: 1; }
+  @media (max-width: 720px) {
+    .topbar .addr { display: none; }
+    .topbar-inner { justify-content: center; }
+  }
+
+  /* ============ NAVBAR ============ */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 0;
+  }
+  .logo {
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: -0.5px;
+  }
+  .logo .vita { color: var(--gray-logo); }
+  .logo .fisio { color: var(--brand); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    font-size: 14px; font-weight: 600; color: var(--ink-soft);
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--brand); }
+  .nav-cta {
+    background: var(--accent); color: white;
+    padding: 11px 22px; border-radius: 999px;
+    font-size: 14px; font-weight: 700;
+    transition: transform .2s, box-shadow .2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(37,211,102,.35); }
+  @media (max-width: 820px) {
+    .nav-links { display: none; }
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    padding: 80px 0 70px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -250px; right: -250px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, var(--brand-soft) 0%, transparent 65%);
+    z-index: 0;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--brand-soft); color: var(--brand-dark);
+    padding: 7px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 700;
+    margin-bottom: 24px;
+  }
+  .badge::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--brand); border-radius: 50%;
+  }
+  h1 {
+    font-size: clamp(36px, 5.2vw, 58px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+    margin-bottom: 22px;
+  }
+  h1 em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--brand);
+    font-weight: 600;
+  }
+  .hero p.lead {
+    font-size: 18px;
+    color: var(--ink-soft);
+    margin-bottom: 30px;
+    max-width: 500px;
+  }
+  .hero-highlights {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 34px;
+  }
+  .hero-highlights span {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .hero-highlights span::before {
+    content: '✓';
+    width: 22px; height: 22px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 17px 30px;
+    border-radius: var(--radius);
+    font-weight: 700; font-size: 15px;
+    cursor: pointer; border: none;
+    transition: transform .2s, box-shadow .2s;
+    font-family: var(--font-display);
+  }
+  .btn-whats {
+    background: var(--accent); color: white;
+  }
+  .btn-whats:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(37,211,102,.4);
+  }
+  .btn-primary {
+    background: var(--brand); color: white;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(43,143,199,.35);
+  }
+  .btn-secondary {
+    background: white; color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-secondary:hover { border-color: var(--brand); color: var(--brand); }
+
+  .hero-visual {
+    aspect-ratio: 4/4.6;
+    border-radius: 28px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 35px 70px -25px rgba(26,106,153,.35);
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+  }
+  .hero-visual img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .hero-visual::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,106,153,.75) 0%, transparent 45%);
+    pointer-events: none;
+  }
+  .hero-visual-content {
+    position: absolute;
+    bottom: 28px; left: 28px; right: 28px;
+    color: white;
+    z-index: 2;
+  }
+  .hero-visual-content .tag {
+    display: inline-block;
+    font-size: 12px; font-weight: 700;
+    background: rgba(255,255,255,.22);
+    backdrop-filter: blur(8px);
+    padding: 5px 12px; border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .hero-visual-content h3 {
+    font-family: var(--font-serif);
+    font-size: 26px; font-weight: 600;
+    line-height: 1.25;
+  }
+  .domiciliar-bubble {
+    position: absolute;
+    top: 22px; right: 22px;
+    background: white;
+    color: var(--brand-dark);
+    padding: 12px 18px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 800;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.15);
+    animation: floaty 3s ease-in-out infinite;
+  }
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-visual { aspect-ratio: 4/3; max-width: 520px; }
+  }
+
+  /* ============ FAIXA DE CONFIANÇA ============ */
+  .trust {
+    padding: 44px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: white;
+  }
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .trust-icon {
+    width: 48px; height: 48px;
+    background: var(--brand-soft);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .trust-item .t { font-weight: 700; font-size: 15px; line-height: 1.3; }
+  .trust-item .s { font-size: 13px; color: var(--ink-soft); }
+  @media (max-width: 860px) {
+    .trust-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ============ ESPECIALIDADES ============ */
+  .services { padding: 100px 0; }
+  .section-head { text-align: center; margin-bottom: 56px; }
+  .section-head .eyebrow {
+    font-size: 13px; font-weight: 700;
+    color: var(--brand); text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .section-head h2 {
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.12;
+  }
+  .section-head h2 em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--brand);
+    font-weight: 600;
+  }
+  .section-head .sub {
+    margin-top: 14px;
+    color: var(--ink-soft);
+    font-size: 16px;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .service-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 30px;
+    transition: transform .3s, box-shadow .3s, border-color .3s;
+  }
+  .service-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--brand);
+    box-shadow: 0 24px 48px -16px rgba(43,143,199,.18);
+  }
+  .service-icon {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, var(--brand-soft) 0%, #d1eaf8 100%);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    margin-bottom: 18px;
+  }
+  .service-card h3 {
+    font-size: 19px; font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+  }
+  .service-card p {
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    margin-bottom: 16px;
+  }
+  .service-card .saiba {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--brand);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .service-card:hover .saiba { gap: 10px; }
+  .service-card .saiba { transition: gap .2s; }
+  @media (max-width: 860px) {
+    .services-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 580px) {
+    .services-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ============ DOMICILIAR (DESTAQUE) ============ */
+  .domiciliar {
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+    color: white;
+    padding: 90px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .domiciliar::before {
+    content: '';
+    position: absolute;
+    top: -150px; right: -150px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(255,255,255,.1) 0%, transparent 70%);
+  }
+  .domiciliar-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+  }
+  .domiciliar h2 {
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 800;
+    line-height: 1.12;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+  }
+  .domiciliar h2 em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 600;
+  }
+  .domiciliar p { font-size: 17px; opacity: .92; margin-bottom: 16px; }
+  .domiciliar ul { list-style: none; margin: 24px 0 32px; }
+  .domiciliar ul li {
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(255,255,255,.18);
+    display: flex; align-items: center; gap: 12px;
+    font-size: 15.5px;
+  }
+  .domiciliar ul li::before {
+    content: '✓';
+    width: 24px; height: 24px;
+    background: rgba(255,255,255,.2);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .domiciliar .btn-whats { background: white; color: var(--brand-dark); }
+  .domiciliar .btn-whats:hover { box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+  .domiciliar-img {
+    aspect-ratio: 4/3.4;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.4);
+  }
+  .domiciliar-img img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 860px) {
+    .domiciliar-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ============ DEPOIMENTOS ============ */
+  .testimonials { padding: 100px 0; }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .testimonial {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 30px;
+    position: relative;
+    transition: transform .3s, box-shadow .3s;
+  }
+  .testimonial:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 44px -14px rgba(0,0,0,.1);
+  }
+  .testimonial .stars {
+    color: #f5a623;
+    font-size: 15px;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+  }
+  .testimonial p.text {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 15.5px;
+    color: var(--ink);
+    line-height: 1.65;
+    margin-bottom: 22px;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .author-avatar {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-weight: 800;
+    font-size: 15px;
+  }
+  .author-info .name { font-weight: 700; font-size: 14.5px; }
+  .author-info .role { font-size: 13px; color: var(--ink-soft); }
+  @media (max-width: 860px) {
+    .testimonials-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ============ INSTAGRAM ============ */
+  .insta {
+    padding: 90px 0;
+    background: white;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .insta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+  .insta-item {
+    aspect-ratio: 1;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(135deg, var(--brand-soft) 0%, #d1eaf8 100%);
+  }
+  .insta-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform .4s;
+  }
+  .insta-item:hover img { transform: scale(1.06); }
+  .insta-item .ph {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--brand);
+    font-size: 30px;
+  }
+  .insta-cta { text-align: center; }
+  @media (max-width: 720px) {
+    .insta-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ============ LOCALIZAÇÃO ============ */
+  .location { padding: 100px 0; }
+  .location-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: stretch;
+  }
+  .map-wrap {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    min-height: 460px;
+    background: #eef4f8;
+  }
+  .map-wrap iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 460px;
+    border: 0;
+    display: block;
+  }
+  .location-info {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 38px;
+    display: flex;
+    flex-direction: column;
+  }
+  .location-info h3 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+  }
+  .location-info h3 .fisio { color: var(--brand); }
+  .location-info .muted {
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+    font-size: 14.5px;
+  }
+  .info-item {
+    display: flex;
+    gap: 16px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .info-item:last-of-type { border-bottom: none; }
+  .info-icon {
+    width: 42px; height: 42px;
+    background: var(--brand-soft);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .info-content .label {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .info-content .value { font-size: 15px; font-weight: 600; }
+  .info-content .value a:hover { color: var(--brand); }
+  .location-info .btn { margin-top: 24px; justify-content: center; }
+  @media (max-width: 860px) {
+    .location-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ============ FORMULÁRIO ============ */
+  .contact { padding: 100px 0; background: white; border-top: 1px solid var(--line); }
+  .form-wrap {
+    max-width: 560px; margin: 0 auto;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 44px;
+  }
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block;
+    font-size: 14px; font-weight: 700;
+    margin-bottom: 7px;
+    color: var(--ink);
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-family: var(--font-display);
+    font-size: 15px;
+    background: white;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px var(--brand-soft);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-success {
+    background: #e7f8ee;
+    color: #1a7c45;
+    padding: 16px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 560px) {
+    .form-wrap { padding: 28px; }
+  }
+
+  /* ============ WHATSAPP FLOAT ============ */
+  .whats-float {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    width: 62px; height: 62px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    box-shadow: 0 12px 32px rgba(37,211,102,.45);
+    z-index: 100;
+    transition: transform .2s;
+  }
+  .whats-float:hover { transform: scale(1.08); }
+  .whats-float svg { width: 33px; height: 33px; }
+  .whats-float::after {
+    content: '';
+    position: absolute; inset: -4px;
+    border-radius: 50%;
+    border: 2px solid #25D366;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.4); opacity: 0; }
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--ink);
+    color: white;
+    padding: 60px 0 28px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+  footer h4 {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+  footer h4 .fisio { color: var(--brand); }
+  footer p, footer a {
+    color: rgba(255,255,255,.65);
+    font-size: 14px;
+    line-height: 2.1;
+    display: block;
+  }
+  footer a:hover { color: var(--brand); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.12);
+    padding-top: 22px;
+    text-align: center;
+    font-size: 13px;
+    color: rgba(255,255,255,.45);
+  }
+  .footer-bottom .mmit { color: var(--brand); font-weight: 700; }
+  @media (max-width: 720px) {
+    .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+  }
+
+  /* ============ ANIMAÇÕES ============ */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp .8s ease-out forwards;
+  }
+  .fade-in:nth-child(2) { animation-delay: .12s; }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+
+<body>
+<div id="app">
+
+  <!-- ============ TOPBAR ============ -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="addr">📍 R. Dr. Paulo de Barros Whitaker, 112 — Cidade Dutra, São Paulo/SP</span>
+      <a :href="whatsappLink" target="_blank">💬 (11) 99101-5433 — Agende pelo WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo"><span class="vita">VITA</span><span class="fisio">FISIO</span></a>
+      <div class="nav-links">
+        <a href="#especialidades">Especialidades</a>
+        <a href="#domiciliar">Atendimento Domiciliar</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#localizacao">Localização</a>
+      </div>
+      <a :href="whatsappLink" target="_blank" class="nav-cta">
+        💬 Agendar avaliação
+      </a>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="fade-in">
+        <span class="badge">Fisioterapia presencial e domiciliar</span>
+        <h1>Viva com confiança,<br>viva com <em>plenitude</em>.</h1>
+        <p class="lead">
+          Cuidado fisioterapêutico completo para todas as fases da vida —
+          da gestação à melhor idade, no conforto da clínica ou da sua casa.
+        </p>
+        <div class="hero-highlights">
+          <span>Atendimento humanizado</span>
+          <span>Clínica e domicílio</span>
+          <span>Zona Sul de SP</span>
+        </div>
+        <div class="cta-row">
+          <a :href="whatsappLink" target="_blank" class="btn btn-whats">
+            💬 Agendar pelo WhatsApp
+          </a>
+          <a href="#especialidades" class="btn btn-secondary">Conhecer especialidades</a>
+        </div>
+      </div>
+
+      <div class="hero-visual fade-in">
+        <!-- 📸 TROCAR: foto real da clínica/profissional -->
+        <img :src="fotos.hero" alt="Vita Fisio — Clínica de Fisioterapia" v-if="fotos.hero" />
+        <div class="domiciliar-bubble">🏠 Atendemos em domicílio</div>
+        <div class="hero-visual-content">
+          <span class="tag">Vita Fisio</span>
+          <h3>Tecnologia e cuidado que transformam sua saúde.</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAIXA DE CONFIANÇA ============ -->
+  <section class="trust">
+    <div class="container trust-grid">
+      <div class="trust-item">
+        <div class="trust-icon">🩺</div>
+        <div>
+          <div class="t">Avaliação completa</div>
+          <div class="s">Plano de tratamento individual</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">🏠</div>
+        <div>
+          <div class="t">Atendimento domiciliar</div>
+          <div class="s">Levamos o cuidado até você</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">⚡</div>
+        <div>
+          <div class="t">Laserterapia</div>
+          <div class="s">Tecnologia que cuida da saúde</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">📅</div>
+        <div>
+          <div class="t">Agendamento fácil</div>
+          <div class="s">Direto pelo WhatsApp</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ESPECIALIDADES ============ -->
+  <section class="services" id="especialidades">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Especialidades</div>
+        <h2>Fisioterapia para <em>cada fase</em> da sua vida</h2>
+        <p class="sub">Tratamentos especializados com acompanhamento próximo e plano individual para cada paciente.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card" v-for="(s, i) in especialidades" :key="i">
+          <div class="service-icon">{{ s.icone }}</div>
+          <h3>{{ s.titulo }}</h3>
+          <p>{{ s.descricao }}</p>
+          <a :href="whatsLinkServico(s.titulo)" target="_blank" class="saiba">Agendar avaliação →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ATENDIMENTO DOMICILIAR ============ -->
+  <section class="domiciliar" id="domiciliar">
+    <div class="container domiciliar-grid">
+      <div>
+        <h2>Fisioterapia <em>no conforto da sua casa</em></h2>
+        <p>
+          Dificuldade de locomoção, pós-cirúrgico ou preferência pelo atendimento em casa?
+          Nossa equipe vai até você com todo o equipamento necessário.
+        </p>
+        <ul>
+          <li>Ideal para idosos e pacientes em reabilitação</li>
+          <li>Mesma qualidade do atendimento na clínica</li>
+          <li>Horários flexíveis, incluindo fins de semana</li>
+          <li>Atendemos Cidade Dutra e região da Zona Sul</li>
+        </ul>
+        <a :href="whatsLinkServico('Atendimento Domiciliar')" target="_blank" class="btn btn-whats">
+          💬 Consultar disponibilidade
+        </a>
+      </div>
+      <div class="domiciliar-img">
+        <!-- 📸 TROCAR: foto real de atendimento -->
+        <img :src="fotos.domiciliar" alt="Atendimento domiciliar de fisioterapia" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DEPOIMENTOS ============ -->
+  <section class="testimonials" id="depoimentos">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Depoimentos</div>
+        <h2>Quem cuida com a gente, <em>recomenda</em></h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial" v-for="(d, i) in depoimentos" :key="i">
+          <div class="stars">★★★★★</div>
+          <p class="text">"{{ d.texto }}"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">{{ d.iniciais }}</div>
+            <div class="author-info">
+              <div class="name">{{ d.nome }}</div>
+              <div class="role">{{ d.contexto }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INSTAGRAM ============ -->
+  <section class="insta">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">@vitafisioo</div>
+        <h2>Acompanhe nosso dia a dia</h2>
+      </div>
+      <div class="insta-grid">
+        <a class="insta-item" v-for="(foto, i) in fotos.instagram" :key="i" href="https://www.instagram.com/vitafisioo/" target="_blank">
+          <img v-if="foto" :src="foto" :alt="'Post ' + (i+1)" />
+          <div v-else class="ph">📷</div>
+        </a>
+      </div>
+      <div class="insta-cta">
+        <a href="https://www.instagram.com/vitafisioo/" target="_blank" class="btn btn-primary">
+          📸 Seguir no Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOCALIZAÇÃO ============ -->
+  <section class="location" id="localizacao">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Onde estamos</div>
+        <h2>Venha nos conhecer</h2>
+      </div>
+      <div class="location-grid">
+        <div class="map-wrap">
+          <iframe
+            :src="mapaSrc"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+        <div class="location-info">
+          <h3><span style="color: var(--gray-logo)">VITA</span><span class="fisio">FISIO</span></h3>
+          <p class="muted">Clínica de Fisioterapia — Presencial e Domiciliar</p>
+
+          <div class="info-item">
+            <div class="info-icon">📍</div>
+            <div class="info-content">
+              <div class="label">Endereço</div>
+              <div class="value">R. Dr. Paulo de Barros Whitaker, 112<br>Cidade Dutra, São Paulo/SP — 04810-110</div>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">💬</div>
+            <div class="info-content">
+              <div class="label">WhatsApp</div>
+              <div class="value"><a :href="whatsappLink" target="_blank">(11) 99101-5433</a></div>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">📸</div>
+            <div class="info-content">
+              <div class="label">Instagram</div>
+              <div class="value"><a href="https://www.instagram.com/vitafisioo/" target="_blank">@vitafisioo</a></div>
+            </div>
+          </div>
+
+          <a :href="whatsappLink" target="_blank" class="btn btn-whats">
+            💬 Agendar minha avaliação
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FORMULÁRIO ============ -->
+  <section class="contact">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Prefere mandar mensagem?</div>
+        <h2>Solicite seu agendamento</h2>
+      </div>
+      <div class="form-wrap">
+        <div v-if="enviado" class="form-success">
+          ✓ Mensagem enviada! Vamos te chamar no WhatsApp.
+        </div>
+        <form @submit.prevent="enviarFormulario">
+          <div class="form-group">
+            <label>Nome</label>
+            <input type="text" v-model="form.nome" required placeholder="Seu nome" />
+          </div>
+          <div class="form-group">
+            <label>Telefone / WhatsApp</label>
+            <input type="tel" v-model="form.telefone" required placeholder="(11) 00000-0000" />
+          </div>
+          <div class="form-group">
+            <label>Especialidade de interesse</label>
+            <select v-model="form.servico">
+              <option value="">Selecione...</option>
+              <option v-for="s in especialidades" :key="s.titulo">{{ s.titulo }}</option>
+              <option>Atendimento Domiciliar</option>
+              <option>Ainda não sei / Quero uma avaliação</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mensagem (opcional)</label>
+            <textarea v-model="form.mensagem" placeholder="Conte um pouco do que você precisa..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-whats" style="width: 100%; justify-content: center;">
+            💬 Enviar pelo WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHATSAPP FLUTUANTE ============ -->
+  <a :href="whatsappLink" target="_blank" class="whats-float" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.88 11.9L4 20l4.2-1.1a7.93 7.93 0 0 0 3.84.98h.01a7.94 7.94 0 0 0 5.55-13.56zM12.05 18.5h-.01a6.6 6.6 0 0 1-3.36-.92l-.24-.14-2.5.65.67-2.43-.16-.25a6.59 6.59 0 1 1 12.22-3.5 6.6 6.6 0 0 1-6.62 6.59zm3.62-4.94c-.2-.1-1.18-.58-1.36-.65-.18-.07-.31-.1-.45.1-.13.2-.51.65-.63.78-.12.13-.23.15-.43.05a5.43 5.43 0 0 1-1.6-.99 5.99 5.99 0 0 1-1.1-1.38c-.12-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.12.13-.2.2-.33.07-.13.03-.25-.02-.35-.05-.1-.45-1.08-.62-1.48-.16-.39-.32-.34-.45-.34l-.38-.01a.74.74 0 0 0-.53.25c-.18.2-.7.68-.7 1.66 0 .98.71 1.93.81 2.06.1.13 1.4 2.13 3.39 2.99.47.2.84.32 1.13.42.47.15.91.13 1.25.08.38-.06 1.18-.48 1.34-.95.17-.46.17-.86.12-.94-.05-.08-.18-.13-.38-.23z"/>
+    </svg>
+  </a>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4><span style="color: var(--gray-logo)">VITA</span><span class="fisio">FISIO</span> — Clínica de Fisioterapia</h4>
+          <p>Fisioterapia presencial e domiciliar na Zona Sul de São Paulo. Cuidado humanizado para todas as fases da vida.</p>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <a :href="whatsappLink" target="_blank">💬 (11) 99101-5433</a>
+          <a href="https://www.instagram.com/vitafisioo/" target="_blank">📸 @vitafisioo</a>
+          <p>📍 R. Dr. Paulo de Barros Whitaker, 112<br>Cidade Dutra — São Paulo/SP</p>
+        </div>
+        <div>
+          <h4>Especialidades</h4>
+          <a href="#especialidades">Pélvica e Obstétrica</a>
+          <a href="#especialidades">Geriátrica</a>
+          <a href="#especialidades">Ortopédica</a>
+          <a href="#especialidades">Neurológica</a>
+          <a href="#especialidades">Acupuntura</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Vita Fisio. Todos os direitos reservados.
+        <br>Site desenvolvido por <span class="mmit">MMIT — Mauricio Martins IT</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+const { createApp, computed, ref, reactive } = Vue;
+
+createApp({
+  setup() {
+    /* ============ DADOS DA CLÍNICA ============ */
+    const clinica = reactive({
+      // WhatsApp do link do Instagram (wa.me/5511991015433)
+      whatsapp: "5511991015433",
+      mensagemPadrao: "Olá! Vi o site da Vita Fisio e gostaria de agendar uma avaliação."
+    });
+
+    /* 📸 FOTOS — placeholders genéricos de fisioterapia.
+       TROCAR pelas fotos reais da clínica (pedir ao cliente
+       ou baixar do Instagram @vitafisioo com autorização) */
+    const fotos = reactive({
+      hero: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80",
+      domiciliar: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80",
+      instagram: [
+        "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=500&q=80",
+        "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500&q=80",
+        "https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=500&q=80",
+        "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=500&q=80"
+      ]
+    });
+
+    /* ============ ESPECIALIDADES (do perfil do Instagram) ============ */
+    const especialidades = ref([
+      {
+        icone: "🤰",
+        titulo: "Pélvica e Obstétrica",
+        descricao: "Acompanhamento na gestação, preparo para o parto, pós-parto e saúde íntima da mulher."
+      },
+      {
+        icone: "👵",
+        titulo: "Geriátrica / Gerontológica",
+        descricao: "Mobilidade, equilíbrio e qualidade de vida na melhor idade. Prevenção de quedas e síndrome pós-queda."
+      },
+      {
+        icone: "🦴",
+        titulo: "Ortopédica",
+        descricao: "Reabilitação de lesões, dores articulares e musculares, pós-operatório ortopédico."
+      },
+      {
+        icone: "🧠",
+        titulo: "Neurológica",
+        descricao: "Reabilitação para AVC, Parkinson e outras condições neurológicas, para adultos e idosos."
+      },
+      {
+        icone: "📍",
+        titulo: "Acupuntura",
+        descricao: "Tratamento complementar para dores, tensões e equilíbrio do corpo."
+      },
+      {
+        icone: "🛡️",
+        titulo: "Preventiva",
+        descricao: "Avaliações e exercícios para evitar lesões e manter o corpo saudável no dia a dia."
+      },
+      {
+        icone: "⚡",
+        titulo: "Laserterapia",
+        descricao: "Tecnologia a laser para acelerar a recuperação de lesões e reduzir dores e inflamações."
+      },
+      {
+        icone: "💆",
+        titulo: "Drenagem Linfática",
+        descricao: "Redução de inchaço e retenção de líquidos, pós-operatório e bem-estar."
+      },
+      {
+        icone: "🌿",
+        titulo: "Massagem Relaxante e Detox",
+        descricao: "Alívio de tensões, relaxamento muscular e renovação do corpo e da mente."
+      }
+    ]);
+
+    /* 💬 DEPOIMENTOS — EXEMPLOS ILUSTRATIVOS.
+       ⚠️ Substituir por depoimentos reais de pacientes
+       (Google, Instagram) ANTES de publicar. */
+    const depoimentos = ref([
+      {
+        texto: "Atendimento maravilhoso, profissional muito atenciosa. Minhas dores melhoraram muito desde que comecei o tratamento.",
+        nome: "Paciente",
+        iniciais: "P1",
+        contexto: "Fisioterapia Ortopédica"
+      },
+      {
+        texto: "O atendimento domiciliar foi essencial para a recuperação da minha mãe. Recomendo de olhos fechados.",
+        nome: "Paciente",
+        iniciais: "P2",
+        contexto: "Atendimento Domiciliar"
+      },
+      {
+        texto: "Fiz o acompanhamento durante toda a gestação. Me senti acolhida e preparada para o parto.",
+        nome: "Paciente",
+        iniciais: "P3",
+        contexto: "Fisioterapia Obstétrica"
+      }
+    ]);
+
+    /* 🗺️ MAPA — embed direto pelo endereço (sem precisar de API key) */
+    const mapaSrc = ref(
+      "https://www.google.com/maps?q=" +
+      encodeURIComponent("R. Dr. Paulo de Barros Whitaker, 112 - Cidade Dutra, São Paulo - SP, 04810-110") +
+      "&output=embed"
+    );
+
+    /* ============ LÓGICA ============ */
+    const form = reactive({ nome: "", telefone: "", servico: "", mensagem: "" });
+    const enviado = ref(false);
+
+    const whatsappLink = computed(() => {
+      const msg = encodeURIComponent(clinica.mensagemPadrao);
+      return `https://wa.me/${clinica.whatsapp}?text=${msg}`;
+    });
+
+    function whatsLinkServico(servico) {
+      const msg = encodeURIComponent(`Olá! Gostaria de agendar uma avaliação de ${servico}.`);
+      return `https://wa.me/${clinica.whatsapp}?text=${msg}`;
+    }
+
+    function enviarFormulario() {
+      const texto = `*Novo agendamento pelo site*%0A%0A` +
+                    `*Nome:* ${form.nome}%0A` +
+                    `*Telefone:* ${form.telefone}%0A` +
+                    `*Especialidade:* ${form.servico || '-'}%0A` +
+                    `*Mensagem:* ${form.mensagem || '-'}`;
+      const url = `https://wa.me/${clinica.whatsapp}?text=${texto}`;
+
+      enviado.value = true;
+      setTimeout(() => {
+        window.open(url, '_blank');
+        form.nome = ''; form.telefone = ''; form.servico = ''; form.mensagem = '';
+        setTimeout(() => enviado.value = false, 2000);
+      }, 600);
+    }
+
+    return {
+      clinica, fotos, especialidades, depoimentos, mapaSrc,
+      form, enviado, whatsappLink, whatsLinkServico, enviarFormulario
+    };
+  }
+}).mount('#app');
+</script>
+</body>
+</html>
